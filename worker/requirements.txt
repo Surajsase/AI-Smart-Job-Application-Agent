@@ -1,0 +1,5 @@
+celery
+redis
+playwright
+sqlalchemy
+psycopg2-binary

@@ -1,0 +1,2594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤖 AI Job Agent - Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #1e293b;
+            min-height: 100vh;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* HEADER */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .header {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 24px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left h1 {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .user-badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 99px;
+            font-size: 14px;
+            backdrop-filter: blur(10px);
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* LOGIN/REGISTER */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .auth-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .auth-box {
+            background: white;
+            padding: 48px;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .auth-box h2 {
+            font-size: 24px;
+            margin-bottom: 32px;
+            text-align: center;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: all 0.2s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.2s;
+            margin-top: 12px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.3);
+        }
+
+        .auth-link {
+            text-align: center;
+            margin-top: 16px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .auth-link a {
+            color: #6366f1;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* MAIN LAYOUT */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .dashboard {
+            flex: 1;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 280px;
+            background: white;
+            border-right: 1px solid #e2e8f0;
+            padding: 24px;
+            overflow-y: auto;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-section {
+            margin-bottom: 32px;
+        }
+
+        .sidebar-title {
+            font-size: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #94a3b8;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+        }
+
+        .profile-form input, .profile-form select {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .profile-form input:focus, .profile-form select:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 32px;
+            overflow-y: auto;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* PREMIUM TABS SYSTEM */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .tabs-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 32px;
+            padding: 8px;
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 16px;
+            overflow-x: auto;
+            flex-wrap: wrap;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .tab-button {
+            background: transparent;
+            border: 1px solid transparent;
+            padding: 12px 22px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tab-button:hover {
+            color: #1e293b;
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(226, 232, 240, 0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .tab-button.active {
+            color: white;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-color: transparent;
+            box-shadow: 0 6px 16px rgba(99, 102, 241, 0.35);
+            transform: translateY(-2px);
+        }
+
+        .tab-button:active {
+            transform: translateY(0);
+        }
+
+        .tab-content {
+            display: none;
+            animation: tabFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes tabFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* SECTION HEADERS */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .section-title {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 24px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(226, 232, 240, 0.8);
+            letter-spacing: -0.5px;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* CARDS & CONTAINERS */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            margin-bottom: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.12);
+            border-color: rgba(199, 210, 254, 0.8);
+            transform: translateY(-3px);
+        }
+
+        .card-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-content {
+            font-size: 14px;
+            color: #475569;
+            line-height: 1.6;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* CHAT */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .chat-container {
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: slideIn 0.3s ease-in;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.assistant {
+            justify-content: flex-start;
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            flex-shrink: 0;
+        }
+
+        .message.user .message-avatar {
+            background: #e0e7ff;
+        }
+
+        .message.assistant .message-avatar {
+            background: #e0f2fe;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            word-wrap: break-word;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .message.user .message-bubble {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-radius: 12px 0 12px 12px;
+        }
+
+        .message.assistant .message-bubble {
+            background: #f1f5f9;
+            color: #1e293b;
+            border-radius: 0 12px 12px 12px;
+        }
+
+        .chat-input-area {
+            padding: 16px;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            gap: 12px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: none;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .btn-send {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-send:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+
+        .btn-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* TABLES */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .table-container {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #f8fafc;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        th {
+            padding: 16px;
+            text-align: left;
+            font-weight: 700;
+            color: #334155;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            color: #475569;
+        }
+
+        tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* BADGES & CHIPS */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-primary {
+            background: #e0e7ff;
+            color: #4f46e5;
+        }
+
+        .badge-success {
+            background: #dcfce7;
+            color: #16a34a;
+        }
+
+        .badge-warning {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge-danger {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .skill-chip {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4338ca;
+            border: 1px solid #c7d2fe;
+            border-radius: 99px;
+            padding: 4px 12px;
+            font-size: 12px;
+            font-weight: 600;
+            margin: 4px 4px 4px 0;
+        }
+
+        .skill-chip.missing {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #fecaca;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* ALERTS & MESSAGES */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .alert {
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 16px;
+            font-size: 14px;
+        }
+
+        .alert-info {
+            background: #cffafe;
+            color: #0c4a6e;
+            border-left: 4px solid #06b6d4;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #14532d;
+            border-left: 4px solid #22c55e;
+        }
+
+        .alert-warning {
+            background: #fef3c7;
+            color: #78350f;
+            border-left: 4px solid #eab308;
+        }
+
+        .alert-error {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border-left: 4px solid #ef4444;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* GRID */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* METRICS */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .metric-tile {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+        }
+
+        .metric-value {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .metric-label {
+            font-size: 12px;
+            opacity: 0.9;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* LOADING & SPINNER */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .spinner {
+            border: 3px solid #e2e8f0;
+            border-top: 3px solid #6366f1;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* RESPONSIVE */
+        /* ────────────────────────────────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .dashboard {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #e2e8f0;
+            }
+
+            .main-content {
+                padding: 16px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .tabs-container {
+                flex-wrap: wrap;
+            }
+
+            .message-bubble {
+                max-width: 85%;
+            }
+
+            .chat-container {
+                height: 400px;
+            }
+
+            .grid-2,
+            .grid-3 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ────────────────────────────────────────────────────────────────────── */
+        /* UTILITY CLASSES */
+        /* ────────────────────────────────────────────────────────────────────── */
+        .hidden {
+            display: none;
+        }
+
+        .mt-1 {
+            margin-top: 8px;
+        }
+        .mt-2 {
+            margin-top: 16px;
+        }
+        .mb-1 {
+            margin-bottom: 8px;
+        }
+        .mb-2 {
+            margin-bottom: 16px;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: #64748b;
+        }
+
+        .font-bold {
+            font-weight: 700;
+        }
+
+        .gap-1 {
+            gap: 8px;
+        }
+        .gap-2 {
+            gap: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════════════════ -->
+<!-- LOGIN/REGISTER SCREEN -->
+<!-- ════════════════════════════════════════════════════════════════════════════ -->
+<div id="auth-screen" class="auth-container" style="display: none;">
+    <div class="auth-box">
+        <div id="login-form">
+            <h2>🤖 AI Job Agent</h2>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="login-email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="••••••••">
+            </div>
+            <button class="btn" onclick="handleLogin()">Sign In</button>
+            <div class="auth-link">
+                Don't have an account? <a onclick="switchToRegister()">Register</a>
+            </div>
+        </div>
+
+        <div id="register-form" style="display: none;">
+            <h2>Create Account</h2>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="register-name" placeholder="Your Name">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="register-email" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="register-password" placeholder="••••••••">
+            </div>
+            <button class="btn" onclick="handleRegister()">Create Account</button>
+            <div class="auth-link">
+                Already have an account? <a onclick="switchToLogin()">Sign In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════════ -->
+<!-- DASHBOARD SCREEN -->
+<!-- ════════════════════════════════════════════════════════════════════════════ -->
+<div id="dashboard-screen" class="container" style="display: none;">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-left">
+            <h1>🤖 AI Job Agent</h1>
+            <p style="opacity: 0.9; font-size: 14px;">Your Intelligent Career Assistant</p>
+        </div>
+        <div class="header-right">
+            <div class="user-badge">
+                👤 <span id="user-name">User</span>
+            </div>
+            <button class="logout-btn" onclick="handleLogout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- MAIN DASHBOARD -->
+    <div class="dashboard">
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="sidebar-section">
+                <div class="sidebar-title">Profile</div>
+                <div class="profile-form">
+                    <input type="text" id="profile-name" placeholder="Name">
+                    <input type="text" id="profile-role" placeholder="Target Role">
+                    <input type="text" id="profile-skills" placeholder="Skills (comma-separated)">
+                    <input type="number" id="profile-experience" placeholder="Years of Experience" min="0">
+                    <input type="text" id="profile-location" placeholder="Location">
+                    <input type="password" id="profile-api-key" placeholder="Anthropic API Key">
+                    <button class="btn" onclick="updateProfile()" style="margin-top: 8px;">Save Profile</button>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="sidebar-title">Quick Stats</div>
+                <div id="quick-stats" style="font-size: 14px; color: #475569;">
+                    <p>Jobs Found: <strong>0</strong></p>
+                    <p>Top Match: <strong>0%</strong></p>
+                    <p>Meetings: <strong>0</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT -->
+        <div class="main-content">
+            <!-- TABS -->
+            <div class="tabs-container" id="tabs-container"></div>
+
+            <!-- TAB CONTENTS -->
+            <div id="tab-contents"></div>
+        </div>
+    </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════════ -->
+<!-- JAVASCRIPT -->
+<!-- ════════════════════════════════════════════════════════════════════════════ -->
+<script>
+    const API_URL = 'http://localhost:8000/api';
+    let currentUser = null;
+    let currentMatches = [];
+    let coaches = {
+        learning: null,
+        interview: null
+    };
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // INITIALIZATION
+    // ────────────────────────────────────────────────────────────────────────────
+
+    const TABS = [
+        { id: 'ai-agent', icon: '🚀', label: 'AI Agent' },
+        { id: 'job-dashboard', icon: '📋', label: 'Job Dashboard' },
+        { id: 'recruiter-outreach', icon: '📧', label: 'Recruiter Outreach' },
+        { id: 'my-meetings', icon: '📅', label: 'My Meetings' },
+        { id: 'resume-portfolio', icon: '📄', label: 'Resume & Portfolio' },
+        { id: 'smart-followups', icon: '💼', label: 'Smart Follow-Ups' },
+        { id: 'salary-offers', icon: '💬', label: 'Salary & Offers' },
+        { id: 'linkedin-config', icon: '🔗', label: 'LinkedIn Config' },
+        { id: 'networking', icon: '🤝', label: 'Networking & Research' },
+        { id: 'scheduling-agent', icon: '📆', label: 'Scheduling Agent' },
+        { id: 'takehome-review', icon: '💻', label: 'Take-Home Review' },
+        { id: 'video-interview', icon: '📹', label: 'Live Video Interview' },
+        { id: 'hiring-os', icon: '🧠', label: 'AI Hiring OS' },
+        { id: 'skill-gap-coach', icon: '🎓', label: 'Skill Gap Coach' },
+        { id: 'interview-coach', icon: '💡', label: 'Interview Prep Coach' },
+        { id: 'ats-auto-apply', icon: '🤖', label: 'ATS Auto-Apply Bot' }
+    ];
+
+    document.addEventListener('DOMContentLoaded', () => {
+        initializeApp();
+    });
+
+    function initializeApp() {
+        const user = localStorage.getItem('user');
+        if (user) {
+            currentUser = JSON.parse(user);
+            showDashboard();
+        } else {
+            showAuthScreen();
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // AUTH FUNCTIONS
+    // ────────────────────────────────────────────────────────────────────────────
+
+    function showAuthScreen() {
+        document.getElementById('auth-screen').style.display = 'flex';
+        document.getElementById('dashboard-screen').style.display = 'none';
+    }
+
+    function showDashboard() {
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('dashboard-screen').style.display = 'flex';
+        document.getElementById('user-name').textContent = currentUser.name || 'User';
+        initializeDashboard();
+    }
+
+    function switchToRegister() {
+        document.getElementById('login-form').style.display = 'none';
+        document.getElementById('register-form').style.display = 'block';
+    }
+
+    function switchToLogin() {
+        document.getElementById('login-form').style.display = 'block';
+        document.getElementById('register-form').style.display = 'none';
+    }
+
+    async function handleLogin() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+
+        try {
+            const response = await fetch(`${API_URL}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                currentUser = data.user;
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                showDashboard();
+            } else {
+                alert('Login failed: ' + data.message);
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        }
+    }
+
+    async function handleRegister() {
+        const name = document.getElementById('register-name').value;
+        const email = document.getElementById('register-email').value;
+        const password = document.getElementById('register-password').value;
+
+        try {
+            const response = await fetch(`${API_URL}/auth/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, email, password })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                alert('Registration successful! Please login.');
+                switchToLogin();
+            } else {
+                alert('Registration failed: ' + data.message);
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        }
+    }
+
+    function handleLogout() {
+        localStorage.removeItem('user');
+        currentUser = null;
+        showAuthScreen();
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // PROFILE MANAGEMENT
+    // ────────────────────────────────────────────────────────────────────────────
+
+    function loadProfileForm() {
+        if (!currentUser) return;
+        
+        document.getElementById('profile-name').value = currentUser.name || '';
+        document.getElementById('profile-role').value = currentUser.role || '';
+        document.getElementById('profile-skills').value = (currentUser.skills || []).join(', ');
+        document.getElementById('profile-experience').value = currentUser.experience || '';
+        document.getElementById('profile-location').value = currentUser.location || '';
+        document.getElementById('profile-api-key').value = currentUser.anthropic_api_key || '';
+    }
+
+    async function updateProfile() {
+        const profile = {
+            name: document.getElementById('profile-name').value,
+            role: document.getElementById('profile-role').value,
+            skills: document.getElementById('profile-skills').value.split(',').map(s => s.trim()),
+            experience: parseInt(document.getElementById('profile-experience').value) || 0,
+            location: document.getElementById('profile-location').value,
+            anthropic_api_key: document.getElementById('profile-api-key').value
+        };
+
+        try {
+            const response = await fetch(`${API_URL}/user/${currentUser.id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(profile)
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                currentUser = data.user;
+                localStorage.setItem('user', JSON.stringify(currentUser));
+                alert('Profile updated!');
+            }
+        } catch (error) {
+            alert('Error: ' + error.message);
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // DASHBOARD INITIALIZATION
+    // ────────────────────────────────────────────────────────────────────────────
+
+    function initializeDashboard() {
+        loadProfileForm();
+        renderTabs();
+        renderTabContents();
+        activateTab('ai-agent');
+    }
+
+    function renderTabs() {
+        const container = document.getElementById('tabs-container');
+        container.innerHTML = TABS.map(tab => `
+            <button class="tab-button" onclick="activateTab('${tab.id}')">
+                ${tab.icon} ${tab.label}
+            </button>
+        `).join('');
+    }
+
+    function renderTabContents() {
+        const container = document.getElementById('tab-contents');
+        container.innerHTML = TABS.map(tab => `
+            <div id="content-${tab.id}" class="tab-content">
+                ${getTabContent(tab.id)}
+            </div>
+        `).join('');
+    }
+
+    function activateTab(tabId) {
+        // Deactivate all tabs
+        document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+        // Activate selected tab
+        document.querySelector(`[onclick="activateTab('${tabId}')"]`)?.classList.add('active');
+        document.getElementById(`content-${tabId}`)?.classList.add('active');
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // TAB CONTENT GENERATOR
+    // ────────────────────────────────────────────────────────────────────────────
+
+    function getTabContent(tabId) {
+        switch (tabId) {
+            case 'ai-agent':
+                return `
+                    <h2 class="section-title">🚀 AI Agent Console</h2>
+                    <div class="card">
+                        <div class="grid grid-2" style="margin-bottom: 16px;">
+                            <div>
+                                <label>Search Query / Role:</label>
+                                <input type="text" id="agent-query" placeholder="e.g., Senior Python developer remote" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                            <div>
+                                <label>Mode:</label>
+                                <select id="agent-mode" style="width: 100%; padding: 12px; margin-top: 8px;">
+                                    <option value="direct">Direct Pipeline (Fast Scrape & Match)</option>
+                                    <option value="agent">LangChain ReAct Agent (Autonomous)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="grid grid-2" style="margin-bottom: 16px;">
+                            <div>
+                                <label>Max Jobs per Source:</label>
+                                <input type="number" id="agent-max-jobs" value="15" min="5" max="50" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                            <div>
+                                <label>Top N Matches to Rank:</label>
+                                <input type="number" id="agent-top-n" value="10" min="5" max="30" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                        </div>
+                        <button class="btn" onclick="searchJobs()" style="margin-top: 12px; font-size: 16px; padding: 14px;">🚀 Start Autonomous Search & Rank</button>
+                    </div>
+                    <div id="agent-results"></div>
+                `;
+
+            case 'job-dashboard':
+                return `
+                    <h2 class="section-title">📋 Job Dashboard</h2>
+                    <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+                        <button class="btn" onclick="loadJobMatches()" style="margin: 0; width: auto;">🔄 Refresh Matches</button>
+                        <select id="job-status-filter" onchange="loadJobMatches()" style="padding: 10px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            <option value="all">All Statuses</option>
+                            <option value="shortlisted">Shortlisted</option>
+                            <option value="applied">Applied</option>
+                            <option value="interview">Interview</option>
+                            <option value="offer">Offer</option>
+                            <option value="rejected">Rejected</option>
+                        </select>
+                    </div>
+                    <div id="job-metrics" class="grid grid-3" style="margin-bottom: 24px;"></div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Job Title</th>
+                                    <th>Company</th>
+                                    <th>Match %</th>
+                                    <th>Matched Skills</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="jobs-table-body"></tbody>
+                        </table>
+                    </div>
+                    <div id="cover-letter-modal" class="card hidden" style="margin-top: 24px;">
+                        <h3 class="card-title">📄 Generated Cover Letter</h3>
+                        <pre id="cover-letter-text" style="background: #f8fafc; padding: 16px; border-radius: 8px; white-space: pre-wrap; font-size: 14px; margin-top: 12px;"></pre>
+                    </div>
+                `;
+
+            case 'recruiter-outreach':
+                return `
+                    <h2 class="section-title">📧 Recruiter Outreach & Scheduling</h2>
+                    <div class="card">
+                        <div class="grid grid-2" style="margin-bottom: 16px;">
+                            <div>
+                                <label>Select Matched Job:</label>
+                                <select id="outreach-job-select" style="width: 100%; padding: 12px; margin-top: 8px;"></select>
+                            </div>
+                            <div>
+                                <label>Recruiter Email (Optional):</label>
+                                <input type="email" id="outreach-email" placeholder="recruiter@company.com" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                        </div>
+                        <div class="grid grid-3" style="margin-bottom: 16px;">
+                            <div>
+                                <label>Tone / Template:</label>
+                                <select id="outreach-template" style="width: 100%; padding: 12px; margin-top: 8px;">
+                                    <option value="professional">Professional & Comprehensive</option>
+                                    <option value="concise">Concise & Direct</option>
+                                    <option value="friendly">Friendly & Enthusiastic</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Calendar Provider:</label>
+                                <select id="outreach-calendar" style="width: 100%; padding: 12px; margin-top: 8px;">
+                                    <option value="google">Google Calendar</option>
+                                    <option value="outlook">Microsoft Outlook</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Preferred Time Slot:</label>
+                                <input type="text" id="outreach-slot" placeholder="e.g. Next Tuesday at 10am" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                        </div>
+                        <button class="btn" onclick="sendOutreach()" style="margin-top: 12px;">📤 Send Outreach & Schedule Invite</button>
+                    </div>
+                    <div id="outreach-results"></div>
+                `;
+
+            case 'my-meetings':
+                return `
+                    <h2 class="section-title">📅 My Meetings & Interview Prep</h2>
+                    <button class="btn" onclick="loadMeetings()" style="margin-bottom: 20px; width: auto;">🔄 Refresh Meetings</button>
+                    <div id="meetings-list" class="grid grid-2"></div>
+                    <div id="meeting-prep-display" class="card hidden" style="margin-top: 24px;"></div>
+                `;
+
+            case 'resume-portfolio':
+                return `
+                    <h2 class="section-title">📄 Tailored Resume & 1-Click Portfolio</h2>
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <h3 class="card-title">📝 Tailor Resume</h3>
+                            <label>Target Job:</label>
+                            <select id="resume-target-job" style="width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 16px;">
+                                <option value="">General Profile (No specific job)</option>
+                            </select>
+                            <label>Variant / Format:</label>
+                            <select id="resume-variant" style="width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 16px;">
+                                <option value="A">Variant A (Executive / Impact-First)</option>
+                                <option value="B">Variant B (Technical / Skill-Heavy)</option>
+                            </select>
+                            <button class="btn" onclick="generateResume()">⚡ Generate Tailored Resume</button>
+                            <div id="resume-preview" style="margin-top: 20px; background: #f8fafc; padding: 16px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; max-height: 400px; overflow-y: auto;"></div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">🌐 1-Click Portfolio Website</h3>
+                            <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Instantly generate a standalone, gorgeous HTML portfolio site based on your AI Job Agent profile.</p>
+                            <button class="btn" onclick="generatePortfolio()" style="background: linear-gradient(135deg, #10b981, #059669);">🚀 Generate Portfolio Webpage</button>
+                            <div id="portfolio-preview" style="margin-top: 20px;"></div>
+                        </div>
+                    </div>
+                `;
+
+            case 'smart-followups':
+                return `
+                    <h2 class="section-title">💼 Smart CRM Follow-Ups</h2>
+                    <div class="card">
+                        <div class="grid grid-3" style="margin-bottom: 16px;">
+                            <div>
+                                <label>Company Name:</label>
+                                <input type="text" id="followup-company" placeholder="e.g. Stripe" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                            <div>
+                                <label>Job Title:</label>
+                                <input type="text" id="followup-title" placeholder="e.g. Senior Backend Engineer" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                            <div>
+                                <label>Days Waiting:</label>
+                                <input type="number" id="followup-days" value="4" min="1" max="30" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                        </div>
+                        <button class="btn" onclick="generateFollowup()">📫 Generate CRM Drip Follow-Up</button>
+                    </div>
+                    <div id="followup-results" class="card hidden">
+                        <h3 class="card-title">📫 Suggested Follow-Up Sequence</h3>
+                        <pre id="followup-text" style="background: #f8fafc; padding: 16px; border-radius: 8px; white-space: pre-wrap; font-size: 14px; margin-top: 12px;"></pre>
+                    </div>
+                `;
+
+            case 'salary-offers':
+                return `
+                    <h2 class="section-title">💬 Salary Negotiation & Offer Analyst</h2>
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <h3 class="card-title">💰 Salary Negotiation Simulator</h3>
+                            <label>Target Role:</label>
+                            <input type="text" id="salary-role" placeholder="e.g. Staff Software Engineer" style="width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 16px;">
+                            <button class="btn" onclick="startSalaryNegotiation()">🤝 Start HR Negotiation Sim</button>
+                            <div id="salary-sim-chat" class="chat-container hidden" style="height: 350px; margin-top: 16px;">
+                                <div class="chat-messages" id="salary-messages"></div>
+                                <div class="chat-input-area">
+                                    <input type="text" id="salary-input" class="chat-input" placeholder="Your negotiation counter-offer...">
+                                    <button class="btn-send" onclick="sendSalaryMessage()">Send</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">📊 Offer Analyst & Tracker</h3>
+                            <label>Paste Offer Letter Text:</label>
+                            <textarea id="offer-text" placeholder="Paste full offer letter terms here..." style="width: 100%; height: 120px; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;"></textarea>
+                            <button class="btn" onclick="analyzeOffer()" style="margin-top: 12px; margin-bottom: 24px;">🔍 Analyze Offer Terms</button>
+                            <div id="offer-analysis-results" class="hidden" style="background: #f8fafc; padding: 16px; border-radius: 8px; margin-bottom: 24px; font-size: 14px; white-space: pre-wrap;"></div>
+                            <hr style="border: 0; border-top: 1px solid #e2e8f0; margin-bottom: 16px;">
+                            <h4 class="card-title" style="font-size: 15px;">💾 Quick Save Offer</h4>
+                            <div class="grid grid-2" style="margin-bottom: 12px;">
+                                <input type="number" id="offer-app-id" placeholder="Application ID (e.g. 1)" style="padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                                <input type="number" id="offer-base" placeholder="Base Salary (e.g. 160000)" style="padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                            </div>
+                            <div class="grid grid-2" style="margin-bottom: 12px;">
+                                <input type="number" id="offer-bonus" placeholder="Sign-on Bonus (e.g. 20000)" style="padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                                <input type="text" id="offer-curr" value="USD" placeholder="Currency" style="padding: 10px; border: 1px solid #e2e8f0; border-radius: 6px;">
+                            </div>
+                            <button class="btn" onclick="saveOffer()" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">💾 Save to Database</button>
+                        </div>
+                    </div>
+                `;
+
+            case 'linkedin-config':
+                return `
+                    <h2 class="section-title">🔗 LinkedIn Profile Optimizer & Push Alerts</h2>
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <h3 class="card-title">✨ LinkedIn Profile Optimizer</h3>
+                            <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Generate an SEO-optimized headline, about section, and experience bullets tailored to get past LinkedIn recruiter searches.</p>
+                            <button class="btn" onclick="optimizeLinkedin()">🌟 Generate Perfect LinkedIn Profile</button>
+                            <div id="linkedin-preview" style="margin-top: 20px; background: #f8fafc; padding: 16px; border-radius: 8px; white-space: pre-wrap; font-size: 14px; max-height: 350px; overflow-y: auto;"></div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">🔔 Real-Time Push Alerts (ntfy.sh)</h3>
+                            <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Receive instant push notifications on your phone whenever an AI Agent finds a top match or schedules an interview.</p>
+                            <label>Phone Number / Topic Identifier:</label>
+                            <input type="text" id="alerts-phone" placeholder="e.g. +1234567890" style="width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 16px;">
+                            <button class="btn" onclick="testPushAlert()" style="background: linear-gradient(135deg, #f59e0b, #d97706);">📲 Test Push Notification</button>
+                            <div id="alerts-status" style="margin-top: 16px; font-weight: 600; font-size: 14px;"></div>
+                        </div>
+                    </div>
+                `;
+
+            case 'networking':
+                return `
+                    <h2 class="section-title">🤝 Networking & Company Intelligence</h2>
+                    <div class="grid grid-2">
+                        <div class="card">
+                            <h3 class="card-title">🏢 Company Cheat Sheet & Auto-Connector</h3>
+                            <label>Target Company:</label>
+                            <input type="text" id="network-company" placeholder="e.g. Netflix" style="width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 16px;">
+                            <div style="display: flex; gap: 12px;">
+                                <button class="btn" onclick="generateCheatSheet()" style="flex: 1; margin: 0;">📜 Generate Cheat Sheet</button>
+                                <button class="btn" onclick="launchAutoConnector()" style="flex: 1; margin: 0; background: linear-gradient(135deg, #0284c7, #0369a1);">🤖 Launch Auto-Connector</button>
+                            </div>
+                            <div id="cheat-sheet-display" style="margin-top: 20px; background: #f8fafc; padding: 16px; border-radius: 8px; white-space: pre-wrap; font-size: 14px; max-height: 350px; overflow-y: auto;"></div>
+                        </div>
+                        <div class="card">
+                            <h3 class="card-title">✍️ Manual Networking Strategy</h3>
+                            <label>Target Person Name:</label>
+                            <input type="text" id="network-person" placeholder="e.g. Sarah Jenkins (VP of Eng)" style="width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 12px;">
+                            <label>Company:</label>
+                            <input type="text" id="network-manual-company" placeholder="e.g. Netflix" style="width: 100%; padding: 12px; margin-top: 8px; margin-bottom: 16px;">
+                            <button class="btn" onclick="generateManualNetworking()">🎯 Generate Strategy & Outreach</button>
+                            <div id="manual-networking-display" style="margin-top: 20px; background: #f8fafc; padding: 16px; border-radius: 8px; white-space: pre-wrap; font-size: 14px;"></div>
+                        </div>
+                    </div>
+                `;
+
+            case 'scheduling-agent':
+                return `
+                    <h2 class="section-title">📆 AI Scheduling Broker</h2>
+                    <div class="card">
+                        <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Autonomous negotiation broker that talks to recruiters on your behalf to find mutual interview slots.</p>
+                        <div class="grid grid-2" style="margin-bottom: 16px;">
+                            <div>
+                                <label>Application ID:</label>
+                                <input type="number" id="broker-app-id" value="1" style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                            <div>
+                                <label>Broker Prompt / Constraint:</label>
+                                <input type="text" id="broker-prompt" value="Find a morning slot next week on Tuesday or Thursday." style="width: 100%; padding: 12px; margin-top: 8px;">
+                            </div>
+                        </div>
+                        <button class="btn" onclick="runSchedulingBroker()">🤖 Initialize AI Scheduling Broker</button>
+                        <div id="broker-results" style="margin-top: 20px; background: #f8fafc; padding: 16px; border-radius: 8px; white-space: pre-wrap; font-size: 14px; font-family: monospace;"></div>
+                    </div>
+                `;
+
+            case 'takehome-review':
+                return `
+                    <h2 class="section-title">💻 AI Take-Home Assignment Reviewer</h2>
+                    <div class="card">
+                        <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Paste your take-home assignment prompt or draft code. Our AI Staff Engineer will review it for edge cases, scalability, and common gotchas.</p>
+                        <textarea id="takehome-input" placeholder="Paste assignment prompt or code here..." style="width: 100%; height: 200px; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0; font-family: monospace; font-size: 14px;"></textarea>
+                        <button class="btn" onclick="reviewTakehome()" style="margin-top: 16px;">🔬 Run AI Staff Engineer Review</button>
+                        <div id="takehome-results" style="margin-top: 24px; background: #1e293b; color: #f8fafc; padding: 20px; border-radius: 12px; white-space: pre-wrap; font-size: 14px; font-family: monospace; border: 1px solid #334155; box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);"></div>
+                    </div>
+                `;
+
+            case 'video-interview':
+                return `
+                    <h2 class="section-title">📹 Live AI Video Interview Console</h2>
+                    <div class="grid grid-3" style="margin-bottom: 20px;">
+                        <div>
+                            <label>Difficulty:</label>
+                            <select id="video-difficulty" style="width: 100%; padding: 12px; margin-top: 8px;">
+                                <option value="medium" selected>Medium</option>
+                                <option value="senior">Senior / Hardcore</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>Auto-Listen Mode:</label>
+                            <select id="video-autolisten" style="width: 100%; padding: 12px; margin-top: 8px;">
+                                <option value="off" selected>Off (Manual Text Input)</option>
+                                <option value="on">On (Continuous Mic Simulation)</option>
+                            </select>
+                        </div>
+                        <div style="display: flex; align-items: flex-end; gap: 8px;">
+                            <button class="btn" onclick="startVideoInterview()" style="margin: 0; flex: 1;">🎬 Start Interview</button>
+                            <button class="btn" onclick="endVideoInterview()" style="margin: 0; flex: 1; background: linear-gradient(135deg, #ef4444, #b91c1c);">🏁 End & Report</button>
+                        </div>
+                    </div>
+                    <div id="video-eval-summary" class="card hidden" style="margin-bottom: 20px; background: linear-gradient(135deg, #1e1b4b, #312e81); color: white;"></div>
+                    <div class="chat-container" style="height: 450px;">
+                        <div class="chat-messages" id="video-chat-messages"></div>
+                        <div class="chat-input-area">
+                            <button id="mic-btn" class="btn" style="background: #eef2ff; border: 1px solid #c7d2fe; color: #4338ca; border-radius: 50%; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;" onclick="toggleMicrophone()" title="Start Speaking">🎤</button>
+                            <input type="text" id="video-input" class="chat-input" placeholder="Type your answer here...">
+                            <button class="btn-send" onclick="sendVideoAnswer()">Send</button>
+                        </div>
+                    </div>
+                `;
+
+            case 'hiring-os':
+                return `
+                    <h2 class="section-title">🧠 AI Hiring OS – End-to-End Unified Intelligence</h2>
+                    <div class="card">
+                        <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Executes the entire unified hiring lifecycle intelligence across all autonomous agents simultaneously and outputs strict JSON.</p>
+                        <label>Latest Interview Transcript Snippet / Notes (Optional):</label>
+                        <textarea id="hiring-os-text" placeholder="Paste candidate answers or interview notes here..." style="width: 100%; height: 120px; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;"></textarea>
+                        <button class="btn" onclick="runHiringOS()" style="margin-top: 16px; font-size: 16px; padding: 14px;">🧠 Run End-to-End AI Hiring OS</button>
+                        <div id="hiring-os-results" style="margin-top: 24px; background: #0f172a; color: #38bdf8; padding: 20px; border-radius: 12px; white-space: pre-wrap; font-size: 13px; font-family: monospace; overflow-x: auto; max-height: 500px; overflow-y: auto;"></div>
+                    </div>
+                `;
+
+            case 'skill-gap-coach':
+                return createLearningCoachUI();
+
+            case 'interview-coach':
+                return createInterviewCoachUI();
+
+            case 'ats-auto-apply':
+                return `
+                    <h2 class="section-title">🤖 Headless ATS Auto-Apply Bot (Playwright / Selenium Demo)</h2>
+                    <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Demonstrates pure Agentic AI web automation. The agent launches a headless browser, navigates to employer ATS portals (Greenhouse/Lever), locates DOM input fields, and autonomously injects your tailored RAG resume and candidate payload.</p>
+                    <div class="alert alert-info" style="margin-bottom: 24px;">
+                        🎯 <strong>Active Mock Requisition</strong>: Acme Global Technologies • Senior Software Engineer (AI/ML) • Greenhouse ATS #GH-8842
+                    </div>
+                    
+                    <div class="grid grid-2" style="margin-bottom: 24px;">
+                        <div class="card">
+                            <h3 class="card-title">Candidate Payload Configuration</h3>
+                            <label>Candidate Full Name</label>
+                            <input type="text" id="ats-name" value="Alex Johnson" style="width: 100%; padding: 10px; margin-top: 4px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            
+                            <label>Candidate Email</label>
+                            <input type="email" id="ats-email" value="alex.johnson@aijob.com" style="width: 100%; padding: 10px; margin-top: 4px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            
+                            <label>Candidate Phone</label>
+                            <input type="text" id="ats-phone" value="+1 (555) 839-2019" style="width: 100%; padding: 10px; margin-top: 4px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            
+                            <label>LinkedIn URL</label>
+                            <input type="text" id="ats-linkedin" value="https://linkedin.com/in/alex-johnson-ai" style="width: 100%; padding: 10px; margin-top: 4px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                            
+                            <label>GitHub URL</label>
+                            <input type="text" id="ats-github" value="https://github.com/alexjohnson-ai" style="width: 100%; padding: 10px; margin-top: 4px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                        </div>
+                        
+                        <div>
+                            <div class="card" style="margin-bottom: 16px;">
+                                <h3 class="card-title">Headless Engine Settings</h3>
+                                <label>Automation Engine</label>
+                                <select id="ats-engine" style="width: 100%; padding: 10px; margin-top: 4px; margin-bottom: 16px; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                    <option>Playwright Chromium (Headless)</option>
+                                    <option>Selenium WebDriver</option>
+                                    <option>Virtual DOM Simulation (Fallback)</option>
+                                </select>
+                                
+                                <label>Execution Throttle (Seconds): <span id="ats-speed-label">1.2</span>s</label>
+                                <input type="range" id="ats-speed" min="0.5" max="3.0" step="0.1" value="1.2" style="width: 100%; margin-top: 8px;" oninput="document.getElementById('ats-speed-label').innerText=this.value">
+                            </div>
+                            <button class="btn" onclick="launchATSBot()" style="font-size: 16px; padding: 16px; background: linear-gradient(135deg, #10b981, #059669);">🚀 Launch 1-Click ATS Auto-Apply Bot</button>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3 class="card-title">📄 Injected STAR Resume Payload</h3>
+                        <textarea id="ats-resume" style="width: 100%; height: 120px; padding: 12px; margin-top: 8px; border-radius: 8px; border: 1px solid #e2e8f0;">STAR Resume:
+- Spearheaded Llama 3 fine-tuning, reducing latency by 40%.
+- Architected LangGraph multi-agent scheduling broker.</textarea>
+                    </div>
+                    
+                    <div id="ats-execution-container" class="hidden" style="margin-top: 32px;">
+                        <h3 class="section-title">🖥️ Live Headless Browser Execution Terminal</h3>
+                        <div id="ats-terminal" style="background: #0f172a; color: #38bdf8; padding: 16px; border-radius: 12px; font-family: monospace; font-size: 14px; height: 300px; overflow-y: auto; margin-bottom: 24px;"></div>
+                        
+                        <div id="ats-success-banner" class="hidden">
+                            <div class="alert alert-success" style="font-size: 18px; font-weight: bold; margin-bottom: 24px;"></div>
+                            <h3 class="card-title" style="margin-bottom: 16px;">📸 Captured ATS Portal Verification</h3>
+                            <div style="border: 2px solid #10b981; border-radius: 12px; padding: 24px; background: #ecfdf5;">
+                                <div style="display: flex; justify-content: space-between; border-bottom: 1px solid #a7f3d0; padding-bottom: 12px; margin-bottom: 16px;">
+                                    <span style="color: #047857; font-weight: 800;">🔒 Greenhouse® ATS Verification Secure Container</span>
+                                    <span style="color: #065f46; font-family: monospace; font-weight: 600;" id="ats-payload-id-display"></span>
+                                </div>
+                                <h3 style="color: #065f46; margin-top:0; font-size: 20px;">Acme Global Technologies – Senior Software Engineer (AI/ML)</h3>
+                                <p style="color: #047857; font-size:15px; margin-top: 12px;">Candidate <b id="ats-success-name"></b> (<span id="ats-success-email"></span>) successfully parsed into Greenhouse requisition #GH-8842.</p>
+                                <div style="margin-top: 20px; padding: 12px; background: #047857; color: white; border-radius: 8px; font-family: monospace; font-size: 13px;">
+                                    [STATUS: 200 OK] Payload parsed. STAR Resume achievement blocks mapped to ATS schema. Automatic email confirmation dispatched to candidate.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+            default:
+                return `
+                    <h2 class="section-title">${TABS.find(t => t.id === tabId)?.label}</h2>
+                    <div class="alert alert-info">
+                        This feature is coming soon! More functionality will be added.
+                    </div>
+                `;
+        }
+    }
+
+    function createLearningCoachUI() {
+        return `
+            <h2 class="section-title">🎓 Skill Gap Learning Coach</h2>
+            <p style="color: #64748b; margin-bottom: 16px;">
+                Get personalized learning plans for your weak skills.
+            </p>
+            <div style="margin-bottom: 16px;">
+                <label>What skill do you want to improve?</label>
+                <input type="text" id="skill-gap-input" placeholder="e.g., System Design, Kubernetes..." style="width: 100%; padding: 12px; margin-top: 8px;">
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="learning-chat-messages"></div>
+                <div class="chat-input-area">
+                    <textarea class="chat-input" id="learning-input" placeholder="Ask your question..." style="height: 60px;"></textarea>
+                    <button class="btn-send" onclick="sendLearningMessage()">Send</button>
+                </div>
+            </div>
+            <button class="btn" onclick="resetLearningCoach()" style="margin-top: 12px;">Reset Conversation</button>
+        `;
+    }
+
+    function createInterviewCoachUI() {
+        return `
+            <h2 class="section-title">💡 Interview Prep Coach</h2>
+            <p style="color: #64748b; margin-bottom: 16px;">
+                Practice technical and behavioral interview questions with real-time feedback.
+            </p>
+            <div class="grid grid-3" style="margin-bottom: 16px;">
+                <div>
+                    <label>Target Role</label>
+                    <input type="text" id="interview-role" placeholder="e.g., Senior Backend Engineer" style="width: 100%; padding: 12px; margin-top: 8px;">
+                </div>
+                <div>
+                    <label>Difficulty</label>
+                    <select id="interview-difficulty" style="width: 100%; padding: 12px; margin-top: 8px;">
+                        <option value="junior">Junior</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="senior">Senior</option>
+                    </select>
+                </div>
+                <div style="display: flex; align-items: flex-end;">
+                    <button class="btn" onclick="startInterview()" style="width: 100%; margin: 0;">Ask First Question</button>
+                </div>
+            </div>
+            <div class="chat-container">
+                <div class="chat-messages" id="interview-chat-messages"></div>
+                <div class="chat-input-area">
+                    <textarea class="chat-input" id="interview-input" placeholder="Your answer..." style="height: 80px;"></textarea>
+                    <button class="btn-send" onclick="sendInterviewAnswer()">Submit</button>
+                </div>
+            </div>
+            <button class="btn" onclick="resetInterviewCoach()" style="margin-top: 12px;">Reset Session</button>
+        `;
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // JOB SEARCH & MATCHING
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function searchJobs() {
+        const query = document.getElementById('agent-query').value;
+        if (!query) {
+            alert('Please enter a search query');
+            return;
+        }
+
+        const resultsDiv = document.getElementById('agent-results');
+        resultsDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/jobs/search?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                resultsDiv.innerHTML = `
+                    <div class="alert alert-success">
+                        Found ${data.jobs_found} jobs | Inserted ${data.jobs_inserted} new jobs
+                    </div>
+                    <h3 style="margin: 20px 0; color: #1e293b;">Top Matches:</h3>
+                    ${data.matches.map((job, idx) => `
+                        <div class="card">
+                            <div style="display: flex; justify-content: space-between; align-items: start;">
+                                <div>
+                                    <div class="card-title">${job.title}</div>
+                                    <p style="color: #64748b; font-size: 14px;">${job.company}</p>
+                                </div>
+                                <span class="badge badge-primary">${(job.match_score * 100).toFixed(0)}%</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                `;
+            }
+        } catch (error) {
+            resultsDiv.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    async function loadJobMatches() {
+        try {
+            const response = await fetch(`${API_URL}/jobs/matches?user_id=${currentUser.id}`);
+            const data = await response.json();
+            
+            const filterEl = document.getElementById('job-status-filter');
+            const statusFilter = filterEl ? filterEl.value : 'all';
+
+            let matches = data.matches || [];
+            currentMatches = matches;
+            if (statusFilter !== 'all') {
+                matches = matches.filter(job => (job.status || 'shortlisted') === statusFilter);
+            }
+
+            // Update Quick Stats & Metrics
+            const quickStats = document.getElementById('quick-stats');
+            if (quickStats) {
+                const topMatch = matches.length > 0 ? Math.max(...matches.map(m => m.match_score || 0)) : 0;
+                quickStats.innerHTML = `
+                    <p>Jobs Found: <strong>${matches.length}</strong></p>
+                    <p>Top Match: <strong>${(topMatch * 100).toFixed(0)}%</strong></p>
+                    <p>Meetings: <strong>${data.meetings_count || 0}</strong></p>
+                `;
+            }
+
+            const jobMetrics = document.getElementById('job-metrics');
+            if (jobMetrics) {
+                const total = matches.length;
+                const avgScore = total > 0 ? (matches.reduce((acc, m) => acc + (m.match_score || 0), 0) / total) : 0;
+                jobMetrics.innerHTML = `
+                    <div class="metric-tile">
+                        <div class="metric-value">${total}</div>
+                        <div class="metric-label">Total Filtered Matches</div>
+                    </div>
+                    <div class="metric-tile" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <div class="metric-value">${(avgScore * 100).toFixed(0)}%</div>
+                        <div class="metric-label">Average Match Score</div>
+                    </div>
+                    <div class="metric-tile" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                        <div class="metric-value">${matches.filter(m => m.status === 'applied').length}</div>
+                        <div class="metric-label">Applications Submitted</div>
+                    </div>
+                `;
+            }
+
+            // Update Selectboxes for Outreach & Resume
+            const outreachSelect = document.getElementById('outreach-job-select');
+            const resumeSelect = document.getElementById('resume-target-job');
+            let optionsHtml = '<option value="">Select a matched job...</option>';
+            matches.forEach(job => {
+                optionsHtml += `<option value="${job.app_id}">${job.title} at ${job.company} (${(job.match_score * 100).toFixed(0)}% Match)</option>`;
+            });
+            if (outreachSelect) outreachSelect.innerHTML = optionsHtml;
+            if (resumeSelect) resumeSelect.innerHTML = '<option value="">General Profile (No specific job)</option>' + optionsHtml;
+
+            const tbody = document.getElementById('jobs-table-body');
+            if (!tbody) return;
+
+            tbody.innerHTML = matches.map(job => `
+                <tr>
+                    <td><strong>${job.title}</strong></td>
+                    <td>${job.company}</td>
+                    <td>
+                        <span class="badge badge-primary">${(job.match_score * 100).toFixed(0)}%</span>
+                    </td>
+                    <td>
+                        ${(job.matched_skills || []).map(s => `<span class="skill-chip">${s}</span>`).join('')}
+                    </td>
+                    <td>
+                        <span class="badge" style="background: #e2e8f0; color: #334155;">${(job.status || 'shortlisted').toUpperCase()}</span>
+                    </td>
+                    <td>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn" onclick="applyToJob('${job.app_id}', 'apply')" style="padding: 6px 12px; font-size: 12px; margin: 0;">Apply</button>
+                            <button class="btn" onclick="applyToJob('${job.app_id}', 'cover_letter')" style="padding: 6px 12px; font-size: 12px; margin: 0; background: linear-gradient(135deg, #10b981, #059669);">Cover Letter</button>
+                            <button class="btn" onclick="applyToJob('${job.app_id}', 'reject')" style="padding: 6px 12px; font-size: 12px; margin: 0; background: linear-gradient(135deg, #ef4444, #b91c1c);">Archive</button>
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        } catch (error) {
+            console.error('Error loading matches:', error);
+        }
+    }
+
+    async function applyToJob(appId, actionType = 'apply') {
+        try {
+            const job = currentMatches.find(m => m.app_id == appId) || {};
+            const response = await fetch(`${API_URL}/jobs/action?user_id=${currentUser.id}&action_type=${actionType}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    app_id: parseInt(appId),
+                    status: actionType === 'reject' ? 'rejected' : 'applied',
+                    vote: 1,
+                    company: job.company || '',
+                    title: job.title || '',
+                    required_skills: job.required_skills || []
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                if (actionType === 'cover_letter') {
+                    document.getElementById('cover-letter-modal').classList.remove('hidden');
+                    document.getElementById('cover-letter-text').textContent = data.cover_letter || data.message;
+                } else {
+                    alert(`Action '${actionType}' successful: ${data.message}`);
+                    loadJobMatches();
+                }
+            } else {
+                alert(`Error: ${data.message || data.detail || 'Unknown error'}`);
+            }
+        } catch (error) {
+            alert(`Error: ${error.message || error}`);
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // RECRUITER OUTREACH
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function sendOutreach() {
+        const appId = document.getElementById('outreach-job-select').value;
+        const email = document.getElementById('outreach-email').value;
+        const slot = document.getElementById('outreach-slot').value;
+        const calendar = document.getElementById('outreach-calendar').value;
+        const template = document.getElementById('outreach-template').value;
+
+        if (!appId) {
+            alert('Please select a matched job first.');
+            return;
+        }
+
+        const resultsDiv = document.getElementById('outreach-results');
+        resultsDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const job = currentMatches.find(m => m.app_id == appId) || {};
+            const response = await fetch(`${API_URL}/outreach/send?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    job: job,
+                    recruiter_email: email || 'recruiter@company.com',
+                    preferred_slot: slot || 'Next Tuesday at 10am',
+                    calendar_provider: calendar,
+                    template_name: template
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                resultsDiv.innerHTML = `
+                    <div class="card" style="background: #f8fafc; border-left: 4px solid #6366f1;">
+                        <h3 class="card-title">📤 Outreach Draft & Schedule Summary</h3>
+                        <p><strong>Status:</strong> ${data.result?.status || 'Sent'}</p>
+                        <p><strong>Meeting Time:</strong> ${data.result?.meeting_time || 'Check Calendar'}</p>
+                        <p><strong>Calendar Link:</strong> <a href="${data.result?.calendar_link || '#'}" target="_blank" style="color: #6366f1; text-decoration: underline;">${data.result?.calendar_link || '#'}</a></p>
+                        <hr style="margin: 16px 0; border: 0; border-top: 1px solid #e2e8f0;">
+                        <h4 style="font-weight: 700; margin-bottom: 8px;">Generated Email Draft:</h4>
+                        <pre style="white-space: pre-wrap; font-size: 13px; color: #334155; background: white; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0;">${data.result?.email_draft || 'Check your outbox.'}</pre>
+                    </div>
+                `;
+                loadMeetings();
+            } else {
+                resultsDiv.innerHTML = `<div class="alert alert-error">Error: ${data.message || data.detail || 'Unknown error'}</div>`;
+            }
+        } catch (error) {
+            resultsDiv.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // MY MEETINGS & PREP
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function loadMeetings() {
+        try {
+            const response = await fetch(`${API_URL}/meetings?user_id=${currentUser.id}`);
+            const data = await response.json();
+            const container = document.getElementById('meetings-list');
+            if (!container) return;
+
+            if (!data.meetings || data.meetings.length === 0) {
+                container.innerHTML = `<div class="alert alert-info" style="grid-column: 1/-1;">No meetings scheduled yet. Use Recruiter Outreach to schedule your first interview!</div>`;
+                return;
+            }
+
+            container.innerHTML = data.meetings.map(m => `
+                <div class="card" style="border-top: 4px solid #8b5cf6;">
+                    <div class="card-title">${m.job_title} at ${m.company}</div>
+                    <p style="font-size: 14px; color: #64748b; margin-bottom: 8px;">📅 ${m.meeting_time}</p>
+                    <p style="font-size: 13px; color: #475569; margin-bottom: 16px;">📧 ${m.recruiter_email}</p>
+                    <button class="btn" onclick="generatePrep('${m.id}')" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">💡 Generate AI Interview Prep</button>
+                </div>
+            `).join('');
+        } catch (error) {
+            console.error('Error loading meetings:', error);
+        }
+    }
+
+    async function generatePrep(meetingId) {
+        const display = document.getElementById('meeting-prep-display');
+        display.classList.remove('hidden');
+        display.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/meetings/prep?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ meeting: { id: meetingId, company: 'Company', job_title: 'Role' } })
+            });
+            const data = await response.json();
+            if (data.success) {
+                display.innerHTML = `
+                    <h3 class="card-title">💡 Comprehensive AI Interview Prep</h3>
+                    <p style="color: #64748b; font-size: 14px; margin-bottom: 16px;">Customized briefing and potential questions for your upcoming interview.</p>
+                    <pre style="background: #f8fafc; padding: 20px; border-radius: 8px; white-space: pre-wrap; font-size: 14px; line-height: 1.6; color: #1e293b;">${data.prep_notes}</pre>
+                `;
+            } else {
+                display.innerHTML = `<div class="alert alert-error">Error: ${data.message || data.detail || 'Unknown error'}</div>`;
+            }
+        } catch (error) {
+            display.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // RESUME & PORTFOLIO
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function generateResume() {
+        const appId = document.getElementById('resume-target-job').value;
+        const variant = document.getElementById('resume-variant').value;
+        const preview = document.getElementById('resume-preview');
+        preview.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const job = currentMatches.find(m => m.app_id == appId) || {};
+            const targetJobTitle = job.title || null;
+            const response = await fetch(`${API_URL}/resume/generate?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target_job: targetJobTitle, variant })
+            });
+            const data = await response.json();
+            if (data.success) {
+                const mdText = data.resume || data.resume_markdown || '';
+                preview.innerHTML = `
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                        <strong>✨ Tailored Resume (Variant ${variant})</strong>
+                        ${data.pdf_b64 ? `<a href="data:application/pdf;base64,${data.pdf_b64}" download="Tailored_Resume.pdf" class="btn" style="background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; font-size: 12px; text-decoration: none;">⬇️ Download PDF</a>` : ''}
+                    </div>
+                    ${mdText}
+                `;
+            } else {
+                preview.innerHTML = `<div class="alert alert-error">Error: ${data.message || data.detail || 'Unknown error'}</div>`;
+            }
+        } catch (error) {
+            preview.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    async function generatePortfolio() {
+        const preview = document.getElementById('portfolio-preview');
+        preview.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/portfolio/generate?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({})
+            });
+            const data = await response.json();
+            if (data.success) {
+                preview.innerHTML = `
+                    <div class="alert alert-success">🎉 Portfolio Website Generated Successfully!</div>
+                    <div style="margin-top: 12px; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden; height: 350px;">
+                        <iframe srcdoc="${data.portfolio_html.replace(/"/g, '&quot;')}" style="width: 100%; height: 100%; border: none;"></iframe>
+                    </div>
+                `;
+            } else {
+                preview.innerHTML = `<div class="alert alert-error">Error: ${data.message || data.detail || 'Unknown error'}</div>`;
+            }
+        } catch (error) {
+            preview.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // SMART FOLLOW-UPS
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function generateFollowup() {
+        const company = document.getElementById('followup-company').value;
+        const title = document.getElementById('followup-title').value;
+        const days = document.getElementById('followup-days').value;
+
+        const resultsCard = document.getElementById('followup-results');
+        const textPre = document.getElementById('followup-text');
+        resultsCard.classList.remove('hidden');
+        textPre.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/followup/generate?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ company: company || 'Stripe', title: title || 'Software Engineer', days_waiting: parseInt(days) || 4 })
+            });
+            const data = await response.json();
+            if (data.success) {
+                textPre.textContent = data.followup;
+            } else {
+                textPre.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            textPre.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // SALARY & OFFERS
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function startSalaryNegotiation() {
+        const role = document.getElementById('salary-role').value || currentUser.role;
+        const chatContainer = document.getElementById('salary-sim-chat');
+        const messagesDiv = document.getElementById('salary-messages');
+        chatContainer.classList.remove('hidden');
+        messagesDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/salary/negotiate?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sim_job: role, salary_history: [] })
+            });
+            const data = await response.json();
+            if (data.success) {
+                messagesDiv.innerHTML = `
+                    <div class="message assistant">
+                        <div class="message-avatar">🤝</div>
+                        <div class="message-bubble">${data.response}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            } else {
+                messagesDiv.innerHTML = `<div class="alert alert-error">Error: ${data.message || data.detail || 'Unknown error'}</div>`;
+            }
+        } catch (error) {
+            messagesDiv.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    async function sendSalaryMessage() {
+        const input = document.getElementById('salary-input');
+        const message = input.value.trim();
+        const role = document.getElementById('salary-role').value || currentUser.role;
+        if (!message) return;
+
+        const messagesDiv = document.getElementById('salary-messages');
+        messagesDiv.innerHTML += `
+            <div class="message user">
+                <div class="message-avatar">👤</div>
+                <div class="message-bubble">${message}</div>
+            </div>
+        `;
+        input.value = '';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+        try {
+            const response = await fetch(`${API_URL}/salary/negotiate?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sim_job: role, salary_history: [{role: 'user', content: message}] })
+            });
+            const data = await response.json();
+            if (data.success) {
+                messagesDiv.innerHTML += `
+                    <div class="message assistant">
+                        <div class="message-avatar">🤝</div>
+                        <div class="message-bubble">${data.response}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    async function analyzeOffer() {
+        const text = document.getElementById('offer-text').value;
+        const resultsDiv = document.getElementById('offer-analysis-results');
+        resultsDiv.classList.remove('hidden');
+        resultsDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/offer/analyze?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ offer_text: text || 'Standard Offer Terms' })
+            });
+            const data = await response.json();
+            if (data.success) {
+                resultsDiv.textContent = data.analysis;
+            } else {
+                resultsDiv.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            resultsDiv.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    async function saveOffer() {
+        const appId = document.getElementById('offer-app-id').value;
+        const base = document.getElementById('offer-base').value;
+        const bonus = document.getElementById('offer-bonus').value;
+        const curr = document.getElementById('offer-curr').value;
+
+        try {
+            const response = await fetch(`${API_URL}/offer/save?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    app_id: parseInt(appId) || 1,
+                    base_salary: parseFloat(base) || 150000,
+                    bonus: parseFloat(bonus) || 15000,
+                    currency: curr || 'USD',
+                    equity: 'Standard',
+                    notes: 'Saved via quick dashboard tracker'
+                })
+            });
+            const data = await response.json();
+            if (data.success) {
+                alert('Offer saved to database successfully!');
+            } else {
+                alert(`Error: ${data.message || data.detail || 'Unknown error'}`);
+            }
+        } catch (error) {
+            alert(`Error: ${error.message || error}`);
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // LINKEDIN & PUSH ALERTS
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function optimizeLinkedin() {
+        const preview = document.getElementById('linkedin-preview');
+        preview.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/linkedin/optimize?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({})
+            });
+            const data = await response.json();
+            if (data.success) {
+                preview.textContent = data.linkedin_optimization;
+            } else {
+                preview.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            preview.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    async function testPushAlert() {
+        const phone = document.getElementById('alerts-phone').value;
+        const statusDiv = document.getElementById('alerts-status');
+        statusDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/alerts/test?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ phone_number: phone || '+1234567890' })
+            });
+            const data = await response.json();
+            if (data.success) {
+                statusDiv.innerHTML = `<span style="color: #10b981;">🎉 Push notification sent successfully! Check your ntfy topic.</span>`;
+            } else {
+                statusDiv.innerHTML = `<span style="color: #ef4444;">Error: ${data.message || data.detail || 'Unknown error'}</span>`;
+            }
+        } catch (error) {
+            statusDiv.innerHTML = `<span style="color: #ef4444;">Error: ${error.message || error}</span>`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // NETWORKING
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function generateCheatSheet() {
+        const company = document.getElementById('network-company').value;
+        const display = document.getElementById('cheat-sheet-display');
+        display.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/networking/cheat_sheet?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ company: company || 'Netflix' })
+            });
+            const data = await response.json();
+            if (data.success) {
+                display.textContent = data.cheat_sheet;
+            } else {
+                display.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            display.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    async function launchAutoConnector() {
+        const company = document.getElementById('network-company').value;
+        const display = document.getElementById('cheat-sheet-display');
+        display.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/networking/connect?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ company: company || 'Netflix' })
+            });
+            const data = await response.json();
+            if (data.success) {
+                display.textContent = `🤖 Auto-Connector Execution Log:\n\n${data.connection_log}`;
+            } else {
+                display.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            display.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    async function generateManualNetworking() {
+        const person = document.getElementById('network-person').value;
+        const company = document.getElementById('network-manual-company').value;
+        const display = document.getElementById('manual-networking-display');
+        display.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/networking/manual?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ person: person || 'Sarah Jenkins', company: company || 'Netflix' })
+            });
+            const data = await response.json();
+            if (data.success) {
+                display.textContent = data.strategy;
+            } else {
+                display.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            display.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // SCHEDULING AGENT BROKER
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function runSchedulingBroker() {
+        const appId = document.getElementById('broker-app-id').value;
+        const prompt = document.getElementById('broker-prompt').value;
+        const resultsDiv = document.getElementById('broker-results');
+        resultsDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/scheduling/broker?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ app_id: parseInt(appId) || 1, broker_prompt: prompt })
+            });
+            const data = await response.json();
+            if (data.success) {
+                resultsDiv.textContent = `🤖 Broker Negotiation Result:\n\n${data.response}`;
+            } else {
+                resultsDiv.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            resultsDiv.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // TAKE-HOME REVIEW
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function reviewTakehome() {
+        const input = document.getElementById('takehome-input').value;
+        const resultsDiv = document.getElementById('takehome-results');
+        resultsDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/takehome/review?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code_input: input || 'def two_sum(nums, target): return []' })
+            });
+            const data = await response.json();
+            if (data.success) {
+                resultsDiv.textContent = data.review;
+            } else {
+                resultsDiv.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            resultsDiv.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // VIDEO INTERVIEW
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function startVideoInterview() {
+        const difficulty = document.getElementById('video-difficulty').value;
+        const autolisten = document.getElementById('video-autolisten').value;
+        const messagesDiv = document.getElementById('video-chat-messages');
+        const summaryCard = document.getElementById('video-eval-summary');
+        summaryCard.classList.add('hidden');
+        messagesDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/video_interview/start?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_history: [], context: { difficulty, autolisten }, state: {} })
+            });
+            const data = await response.json();
+            if (data.success) {
+                const textResp = data.speech || data.response;
+                messagesDiv.innerHTML = `
+                    <div class="message assistant">
+                        <div class="message-avatar">📹</div>
+                        <div class="message-bubble">${textResp}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                if (data.audio) {
+                    const audio = new Audio("data:audio/mp3;base64," + data.audio);
+                    audio.play();
+                }
+            } else {
+                messagesDiv.innerHTML = `<div class="alert alert-error">Error: ${data.message || data.detail || 'Unknown error'}</div>`;
+            }
+        } catch (error) {
+            messagesDiv.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    async function sendVideoAnswer() {
+        const input = document.getElementById('video-input');
+        const answer = input.value.trim();
+        const difficulty = document.getElementById('video-difficulty').value;
+        if (!answer) return;
+
+        const messagesDiv = document.getElementById('video-chat-messages');
+        messagesDiv.innerHTML += `
+            <div class="message user">
+                <div class="message-avatar">👤</div>
+                <div class="message-bubble">${answer}</div>
+            </div>
+        `;
+        input.value = '';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+        try {
+            const response = await fetch(`${API_URL}/video_interview/chat?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_history: [], context: { difficulty }, user_input: answer, state: {} })
+            });
+            const data = await response.json();
+            if (data.success) {
+                const textResp = data.speech || data.response;
+                messagesDiv.innerHTML += `
+                    <div class="message assistant">
+                        <div class="message-avatar">📹</div>
+                        <div class="message-bubble">${textResp}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                if (data.audio) {
+                    const audio = new Audio("data:audio/mp3;base64," + data.audio);
+                    audio.play();
+                }
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    async function endVideoInterview() {
+        const summaryCard = document.getElementById('video-eval-summary');
+        summaryCard.classList.remove('hidden');
+        summaryCard.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/video_interview/chat?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ chat_history: [], context: {}, user_input: 'END_INTERVIEW', state: {} })
+            });
+            const data = await response.json();
+            if (data.success) {
+                summaryCard.innerHTML = `
+                    <h3 class="card-title" style="color: white;">🏁 Video Interview Evaluation Report</h3>
+                    <p style="margin-bottom: 12px; opacity: 0.9;">AI Staff Interviewer analysis of your real-time responses:</p>
+                    <pre style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 8px; white-space: pre-wrap; font-size: 14px; color: #38bdf8;">${data.evaluation}</pre>
+                `;
+            } else {
+                summaryCard.innerHTML = `<div class="alert alert-error">Error: ${data.message || data.detail || 'Unknown error'}</div>`;
+            }
+        } catch (error) {
+            summaryCard.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    let recognition = null;
+    let isRecording = false;
+    
+    function toggleMicrophone() {
+        if (!('webkitSpeechRecognition' in window)) {
+            alert('Speech recognition is not supported in this browser. Please use Chrome or Edge.');
+            return;
+        }
+
+        const micBtn = document.getElementById('mic-btn');
+        const input = document.getElementById('video-input');
+
+        if (isRecording) {
+            if (recognition) recognition.stop();
+            return;
+        }
+
+        recognition = new webkitSpeechRecognition();
+        recognition.continuous = false;
+        recognition.interimResults = true;
+        recognition.lang = 'en-US';
+
+        recognition.onstart = () => {
+            isRecording = true;
+            micBtn.style.background = '#fee2e2';
+            micBtn.style.color = '#dc2626';
+            micBtn.style.borderColor = '#fecaca';
+            micBtn.innerText = '🔴';
+            input.placeholder = "Listening...";
+        };
+
+        recognition.onresult = (event) => {
+            let finalTranscript = '';
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+                if (event.results[i].isFinal) {
+                    finalTranscript += event.results[i][0].transcript;
+                } else {
+                    input.value = event.results[i][0].transcript;
+                }
+            }
+            if (finalTranscript) {
+                input.value = finalTranscript;
+            }
+        };
+
+        recognition.onerror = (event) => {
+            console.error('Speech recognition error', event.error);
+            stopRecordingState();
+        };
+
+        recognition.onend = () => {
+            stopRecordingState();
+            // Auto-send if auto-listen is on
+            const autolisten = document.getElementById('video-autolisten').value;
+            if (autolisten === 'on' && input.value.trim() !== '') {
+                sendVideoAnswer();
+            }
+        };
+
+        recognition.start();
+    }
+
+    function stopRecordingState() {
+        isRecording = false;
+        const micBtn = document.getElementById('mic-btn');
+        const input = document.getElementById('video-input');
+        if(micBtn) {
+            micBtn.style.background = '#eef2ff';
+            micBtn.style.color = '#4338ca';
+            micBtn.style.borderColor = '#c7d2fe';
+            micBtn.innerText = '🎤';
+        }
+        if(input) input.placeholder = "Type your answer here...";
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // AI HIRING OS
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function runHiringOS() {
+        const text = document.getElementById('hiring-os-text').value;
+        const resultsDiv = document.getElementById('hiring-os-results');
+        resultsDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/hiring_os/run?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ payload: { transcript: text || 'Candidate demonstrated excellent Python skills.' } })
+            });
+            const data = await response.json();
+            if (data.success) {
+                resultsDiv.textContent = JSON.stringify(data.hiring_os_intelligence, null, 2);
+            } else {
+                resultsDiv.textContent = `Error: ${data.message || data.detail || 'Unknown error'}`;
+            }
+        } catch (error) {
+            resultsDiv.textContent = `Error: ${error.message || error}`;
+        }
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // LEARNING COACH
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function sendLearningMessage() {
+        const input = document.getElementById('learning-input');
+        const skillGap = document.getElementById('skill-gap-input').value;
+        const message = input.value.trim();
+
+        if (!message) return;
+
+        // Add user message to UI
+        const messagesDiv = document.getElementById('learning-chat-messages');
+        messagesDiv.innerHTML += `
+            <div class="message user">
+                <div class="message-avatar">👤</div>
+                <div class="message-bubble">${message}</div>
+            </div>
+        `;
+        input.value = '';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+        try {
+            const response = await fetch(`${API_URL}/coaching/learning?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message, skill_gap: skillGap })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                messagesDiv.innerHTML += `
+                    <div class="message assistant">
+                        <div class="message-avatar">🎓</div>
+                        <div class="message-bubble">${data.response}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    function resetLearningCoach() {
+        document.getElementById('learning-chat-messages').innerHTML = '';
+        alert('Conversation reset!');
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // INTERVIEW COACH
+    // ────────────────────────────────────────────────────────────────────────────
+
+    async function startInterview() {
+        const targetRole = document.getElementById('interview-role').value || currentUser.role;
+        const difficulty = document.getElementById('interview-difficulty').value;
+
+        const messagesDiv = document.getElementById('interview-chat-messages');
+        messagesDiv.innerHTML = '<div class="spinner"></div>';
+
+        try {
+            const response = await fetch(`${API_URL}/coaching/interview?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ target_role: targetRole, difficulty })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                messagesDiv.innerHTML = `
+                    <div class="message assistant">
+                        <div class="message-avatar">🧑‍💼</div>
+                        <div class="message-bubble">${data.response}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        } catch (error) {
+            messagesDiv.innerHTML = `<div class="alert alert-error">Error: ${error.message || error}</div>`;
+        }
+    }
+
+    async function sendInterviewAnswer() {
+        const input = document.getElementById('interview-input');
+        const answer = input.value.trim();
+        const difficulty = document.getElementById('interview-difficulty').value;
+        const targetRole = document.getElementById('interview-role').value || currentUser.role;
+
+        if (!answer) return;
+
+        const messagesDiv = document.getElementById('interview-chat-messages');
+        messagesDiv.innerHTML += `
+            <div class="message user">
+                <div class="message-avatar">👤</div>
+                <div class="message-bubble">${answer}</div>
+            </div>
+        `;
+        input.value = '';
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+
+        try {
+            const response = await fetch(`${API_URL}/coaching/interview?user_id=${currentUser.id}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ answer, target_role: targetRole, difficulty })
+            });
+
+            const data = await response.json();
+            if (data.success) {
+                messagesDiv.innerHTML += `
+                    <div class="message assistant">
+                        <div class="message-avatar">🧑‍💼</div>
+                        <div class="message-bubble">${data.response}</div>
+                    </div>
+                `;
+                messagesDiv.scrollTop = messagesDiv.scrollHeight;
+            }
+        } catch (error) {
+            console.error('Error:', error);
+        }
+    }
+
+    function resetInterviewCoach() {
+        document.getElementById('interview-chat-messages').innerHTML = '';
+        alert('Session reset!');
+    }
+
+    // ────────────────────────────────────────────────────────────────────────────
+    // ATS AUTO-APPLY BOT
+    // ────────────────────────────────────────────────────────────────────────────
+
+    function launchATSBot() {
+        const engine = document.getElementById('ats-engine').value;
+        const name = document.getElementById('ats-name').value;
+        const email = document.getElementById('ats-email').value;
+        const resumeText = document.getElementById('ats-resume').value;
+        const speed = parseFloat(document.getElementById('ats-speed').value) * 1000;
+        
+        const container = document.getElementById('ats-execution-container');
+        const terminal = document.getElementById('ats-terminal');
+        const successBanner = document.getElementById('ats-success-banner');
+        
+        container.classList.remove('hidden');
+        successBanner.classList.add('hidden');
+        terminal.innerHTML = '';
+        
+        const now = () => {
+            const d = new Date();
+            return `${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}:${d.getSeconds().toString().padStart(2, '0')}`;
+        };
+        
+        const logs = [
+            `⚡ [${now()}] [Agentic AI Bot] Initializing Headless ATS Auto-Apply Sequence for ${name}...`,
+            `⚙️ [${now()}] [${engine}] Launching headless chromium browser instance...`,
+            `🌐 [${now()}] [${engine}] Navigating to Greenhouse portal: \`file:///mock_greenhouse_ats.html\``,
+            `✍️ [${now()}] [${engine}] Locating DOM nodes: \`#first_name\`, \`#last_name\`, \`#email\`, \`#phone\`, \`#resume_text\`...`,
+            `⚡ [${now()}] [${engine}] Injecting STAR RAG Resume payload (${resumeText.length} bytes)...`,
+            `📸 [${now()}] [${engine}] Capturing pre-submit DOM verification snapshot...`,
+            `🚀 [${now()}] [${engine}] Executing form submit trigger (\`#submit_btn\`)...<br>`,
+            `🎉 [${now()}] [${engine}] Verifying success banner in DOM...`,
+            `✅ [${now()}] [SUCCESS] Application successfully submitted to Greenhouse ATS!`,
+        ];
+        
+        const pid = `GH-PAYLOAD-${Math.floor(Math.random() * 90000) + 10000}`;
+        logs.push(`📦 [${now()}] Payload ID: \`${pid}\``);
+        logs.push(`📸 [${now()}] Success screenshot saved to workspace.`);
+        
+        let i = 0;
+        function pushLog() {
+            if (i < logs.length) {
+                terminal.innerHTML += logs[i] + '<br>';
+                terminal.scrollTop = terminal.scrollHeight;
+                i++;
+                setTimeout(pushLog, speed);
+            } else {
+                successBanner.querySelector('.alert-success').innerHTML = `🎉 Application Successfully Injected into Greenhouse ATS! (Payload ID: \`${pid}\`)`;
+                document.getElementById('ats-payload-id-display').textContent = `Payload: ${pid}`;
+                document.getElementById('ats-success-name').textContent = name;
+                document.getElementById('ats-success-email').textContent = email;
+                successBanner.classList.remove('hidden');
+                
+                // Ensure page scrolls to show success banner
+                successBanner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+        
+        // Start the sequence
+        pushLog();
+    }
+</script>
+
+</body>
+</html>

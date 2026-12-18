@@ -1,0 +1,33 @@
+[20:11:02] Opening: https://www.linkedin.com/jobs/view/123456789
+[20:11:08] Launching Chromium browser...
+[20:11:10] Navigating to https://www.linkedin.com/jobs/view/123456789...
+[20:11:19] No apply button found automatically. Proceeding to form scan anyway.
+[20:11:19] No user profile provided, skipping AI Form Filler.
+[20:11:19] Browser is open. You have 5 minutes to complete the application.
+[20:11:19] The window will close automatically after 5 minutes.
+[20:12:14] Opening: https://www.linkedin.com/jobs/view/123456789
+[20:12:15] Launching Chromium browser...
+[20:12:16] Navigating to https://www.linkedin.com/jobs/view/123456789...
+[20:12:29] No apply button found automatically. Proceeding to form scan anyway.
+[20:12:29] Invoking AI Form Filler...
+[20:12:29] AI Form Filler couldn't find any supported fields to fill.
+[20:12:29] Browser is open. You have 5 minutes to complete the application.
+[20:12:29] The window will close automatically after 5 minutes.
+[20:16:19] Done.
+[20:17:30] Done.
+[21:25:24] Opening: https://www.naukri.com/job-listings-react-developer-devon-software-services-bengaluru-4-to-7-years-151225018221
+[21:25:24] FATAL: Playwright not installed: No module named 'playwright'
+[21:29:08] Opening: https://www.naukri.com/job-listings-software-engineer-memsql-remote-3-to-4-years-200426502115
+[21:29:08] FATAL: Playwright not installed: No module named 'playwright'
+[21:33:15] Opening: https://www.linkedin.com/jobs/view/3127801190/
+[21:33:15] FATAL: Playwright not installed: No module named 'playwright'
+[21:35:08] Opening: https://www.linkedin.com/jobs/view/123456789
+[21:35:13] Launching Chromium browser...
+[21:35:14] Navigating to https://www.linkedin.com/jobs/view/123456789...
+[21:35:18] No apply button found automatically. Proceeding to form scan anyway.
+[21:35:18] Invoking AI Form Filler (Zero-Click Mode)...
+[21:35:18] --- Form Step 1 ---
+[21:35:18] AI Form Filler populated fields.
+[21:35:18] No 'Next' or 'Submit' button found. Stopping autonomous loop.
+[21:35:18] Browser is open. You have 5 minutes to complete the application.
+[21:35:18] The window will close automatically after 5 minutes.

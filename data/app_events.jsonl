@@ -1,0 +1,16 @@
+{"ts": "2026-04-13T13:26:09.942967Z", "event_type": "jobs_fetched", "payload": {"user_id": 2, "role": "Data Scientist", "count": 18}}
+{"ts": "2026-04-13T13:26:10.923259Z", "event_type": "jobs_ranked", "payload": {"user_id": 2, "ranked_count": 10}}
+{"ts": "2026-04-13T13:31:04.854139Z", "event_type": "jobs_fetched", "payload": {"user_id": 2, "role": "Data Scientist", "count": 18}}
+{"ts": "2026-04-13T13:31:05.901844Z", "event_type": "jobs_ranked", "payload": {"user_id": 2, "ranked_count": 10}}
+{"ts": "2026-04-13T17:10:11.359850Z", "event_type": "jobs_fetched", "payload": {"user_id": 2, "role": "Data Scientist", "count": 43}}
+{"ts": "2026-04-13T17:10:13.465841Z", "event_type": "jobs_ranked", "payload": {"user_id": 2, "ranked_count": 30}}
+{"ts": "2026-04-13T17:21:03.704915Z", "event_type": "jobs_fetched", "payload": {"user_id": 3, "role": "Frontend Developer", "count": 19}}
+{"ts": "2026-04-13T17:21:04.785892Z", "event_type": "jobs_ranked", "payload": {"user_id": 3, "ranked_count": 10}}
+{"ts": "2026-04-13T17:25:06.181906Z", "event_type": "jobs_fetched", "payload": {"user_id": 3, "role": "Frontend Developer", "count": 58}}
+{"ts": "2026-04-13T17:25:07.681194Z", "event_type": "jobs_ranked", "payload": {"user_id": 3, "ranked_count": 30}}
+{"ts": "2026-04-13T17:40:24.207809Z", "event_type": "jobs_fetched", "payload": {"user_id": 3, "role": "Frontend Developer", "count": 52}}
+{"ts": "2026-04-13T17:40:25.093842Z", "event_type": "jobs_ranked", "payload": {"user_id": 3, "ranked_count": 10}}
+{"ts": "2026-05-19T05:28:34.123716Z", "event_type": "outreach_scheduled", "payload": {"user_id": 3, "app_id": 171, "recruiter": "recruiting@hnrssjobs.com"}}
+{"ts": "2026-05-19T08:51:11.232903Z", "event_type": "outreach_scheduled", "payload": {"user_id": 3, "app_id": 164, "recruiter": "recruiting@crewbloom.com"}}
+{"ts": "2026-05-21T18:02:05.867056Z", "event_type": "outreach_scheduled", "payload": {"user_id": 3, "app_id": 171, "recruiter": "recruiting@hnrssjobs.com"}}
+{"ts": "2026-05-23T18:17:20.240521Z", "event_type": "outreach_scheduled", "payload": {"user_id": 2, "app_id": 1032, "recruiter": "recruiting@hcltech.com"}}
